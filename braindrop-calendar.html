@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrainDrip 90-Day Content Calendar</title>
+<meta name="claude:search" content="A 90-day YouTube content calendar for a science explainer channel called BrainDrip. Contains 13 weeks of video titles, keywords, and posting schedule with 2 long-form videos and 4 Shorts per week. Organized by monthly themes: Foundation, Growth, and Authority.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* Palette: deep navy + electric teal accent, clean science feel */
+  :root {
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --text: #1a1d23;
+    --text-secondary: #5a5f6b;
+    --accent: #0891b2;
+    --accent-light: #e0f7fa;
+    --border: #e2e5eb;
+    --long: #7c3aed;
+    --long-bg: #f3f0ff;
+    --short: #059669;
+    --short-bg: #ecfdf5;
+    --month1: #0891b2;
+    --month2: #7c3aed;
+    --month3: #d97706;
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --text: #e8eaed;
+      --text-secondary: #9ca0ab;
+      --accent: #22d3ee;
+      --accent-light: #0c3a42;
+      --border: #2a2d37;
+      --long: #a78bfa;
+      --long-bg: #1e1a2e;
+      --short: #34d399;
+      --short-bg: #0d2a1f;
+      --month1: #22d3ee;
+      --month2: #a78bfa;
+      --month3: #fbbf24;
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --text: #e8eaed;
+    --text-secondary: #9ca0ab;
+    --accent: #22d3ee;
+    --accent-light: #0c3a42;
+    --border: #2a2d37;
+    --long: #a78bfa;
+    --long-bg: #1e1a2e;
+    --short: #34d399;
+    --short-bg: #0d2a1f;
+    --month1: #22d3ee;
+    --month2: #a78bfa;
+    --month3: #fbbf24;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 16px; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 24px 16px 80px;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .channel-badge {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .legend {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 24px 0 32px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .month-header {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 40px 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .month-desc {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+
+  .month-tag {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+  }
+
+  .month1-tag { background: color-mix(in srgb, var(--month1) 15%, transparent); color: var(--month1); }
+  .month2-tag { background: color-mix(in srgb, var(--month2) 15%, transparent); color: var(--month2); }
+  .month3-tag { background: color-mix(in srgb, var(--month3) 15%, transparent); color: var(--month3); }
+
+  .week-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .week-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 14px 18px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+
+  .week-title:hover { opacity: 0.85; }
+
+  .week-title .arrow {
+    transition: transform 0.2s;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .week-block.collapsed .arrow { transform: rotate(-90deg); }
+  .week-block.collapsed .week-content { display: none; }
+
+  .week-theme {
+    font-weight: 400;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+  }
+
+  .week-content {
+    padding: 0;
+  }
+
+  .content-row {
+    display: grid;
+    grid-template-columns: 72px 1fr 1fr;
+    gap: 0;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+    font-size: 0.88rem;
+  }
+
+  .content-row:last-child { border-bottom: none; }
+
+  .type-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .type-long {
+    background: var(--long-bg);
+    color: var(--long);
+  }
+
+  .type-short {
+    background: var(--short-bg);
+    color: var(--short);
+  }
+
+  .video-title {
+    font-weight: 500;
+    color: var(--text);
+    padding-right: 12px;
+  }
+
+  .keywords {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-style: italic;
+  }
+
+  .expand-all {
+    display: inline-block;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
+  .expand-all:hover { border-color: var(--accent); color: var(--accent); }
+
+  @media (max-width: 640px) {
+    .content-row {
+      grid-template-columns: 1fr;
+      gap: 2px;
+      padding: 10px 14px;
+    }
+    .type-badge { justify-self: start; margin-bottom: 2px; }
+    .keywords { font-size: 0.78rem; }
+    .stats-row { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="channel-badge">BrainDrip</div>
+    <h1>90-Day Content Calendar</h1>
+    <p class="subtitle">Science that sticks &mdash; 13 weeks of titles, keywords &amp; posting schedule</p>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">26</div><div class="stat-label">Long Videos</div></div>
+      <div class="stat"><div class="stat-num">52</div><div class="stat-label">Shorts</div></div>
+      <div class="stat"><div class="stat-num">13</div><div class="stat-label">Weeks</div></div>
+      <div class="stat"><div class="stat-num">78</div><div class="stat-label">Total Uploads</div></div>
+    </div>
+  </header>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--long)"></div> Long-form (8&ndash;15 min)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--short)"></div> Short (&lt; 60 sec)</div>
+  </div>
+
+  <button class="expand-all" id="toggleAll">Collapse all weeks</button>
+
+  <!-- MONTH 1 -->
+  <div class="month-header"><span class="month-tag month1-tag">Month 1</span> Foundation &mdash; Everyday Science</div>
+  <p class="month-desc">Search-heavy, evergreen questions that build the channel's discoverability. Every title targets a question people are already Googling.</p>
+
+  <div class="week-block" id="w1">
+    <div class="week-title" onclick="toggle('w1')">Week 1 <span class="week-theme">The Human Body</span> <span class="arrow">&#9660;</span></div>
+    <div class="week-content">
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">Why Is Ice Slippery? (The Answer Surprised Scientists)</span><span class="keywords">why is ice slippery, science of ice, friction</span></div>
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">What Actually Happens When You Crack Your Knuckles</span><span class="keywords">cracking knuckles, is cracking knuckles bad, joints</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Glass is technically a liquid &mdash; TRUE or FALSE?</span><span class="keywords">is glass a liquid, glass myth</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Why do cats always land on their feet?</span><span class="keywords">cats landing on feet, cat physics</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">What color is a mirror?</span><span class="keywords">what color is a mirror, mirror science</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">How fast does a sneeze actually travel?</span><span class="keywords">sneeze speed, sneeze facts</span></div>
+    </div>
+  </div>
+
+  <div class="week-block" id="w2">
+    <div class="week-title" onclick="toggle('w2')">Week 2 <span class="week-theme">Physics of Everyday Life</span> <span class="arrow">&#9660;</span></div>
+    <div class="week-content">
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">Why Does Time Feel Faster as You Age? (Neuroscience Explains)</span><span class="keywords">why does time go faster, time perception, aging brain</span></div>
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">How Microwaves Heat Food (It's Not What You Think)</span><span class="keywords">how do microwaves work, microwave radiation, water molecules</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Your body produces enough heat to boil water every day</span><span class="keywords">body heat facts, human body energy</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Why can't you tickle yourself?</span><span class="keywords">why can't you tickle yourself, cerebellum</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Why is the sky blue? (in 45 seconds)</span><span class="keywords">why is the sky blue, Rayleigh scattering</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">What would happen if Earth stopped spinning?</span><span class="keywords">earth stopped spinning, what if earth stopped</span></div>
+    </div>
+  </div>
+
+  <div class="week-block" id="w3">
+    <div class="week-title" onclick="toggle('w3')">Week 3 <span class="week-theme">Food Science</span> <span class="arrow">&#9660;</span></div>
+    <div class="week-content">
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">Why Does Salt Make Everything Taste Better? (The Chemistry)</span><span class="keywords">why does salt taste good, salt chemistry, sodium chloride taste</span></div>
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">What Happens Inside Your Body When You Eat Spicy Food</span><span class="keywords">why does spicy food burn, capsaicin, spicy food science</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Honey literally never expires. Here's why.</span><span class="keywords">does honey expire, honey facts</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Why does chopping onions make you cry?</span><span class="keywords">onion crying science, syn-propanethial-S-oxide</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">What actually happens when you microwave a grape</span><span class="keywords">microwave grape plasma, grape microwave</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Why does mint feel cold on your tongue?</span><span class="keywords">why does mint feel cold, menthol science</span></div>
+    </div>
+  </div>
+
+  <div class="week-block" id="w4">
+    <div class="week-title" onclick="toggle('w4')">Week 4 <span class="week-theme">Sleep &amp; The Brain</span> <span class="arrow">&#9660;</span></div>
+    <div class="week-content">
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">Why Do We Dream? (5 Competing Theories)</span><span class="keywords">why do we dream, dream science, REM sleep</span></div>
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">What D&eacute;j&agrave; Vu Actually Is (According to Neuroscience)</span><span class="keywords">what causes deja vu, deja vu explained, brain glitch</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Your brain eats itself when you don't sleep</span><span class="keywords">sleep deprivation brain, why sleep is important</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Why do you jerk awake when falling asleep?</span><span class="keywords">hypnic jerk, falling asleep twitch</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Your pupils dilate when you look at someone you love</span><span class="keywords">pupils dilate love, pupil science</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Can your brain actually run out of storage?</span><span class="keywords">brain storage limit, brain capacity</span></div>
+    </div>
+  </div>
+
+  <!-- MONTH 2 -->
+  <div class="month-header"><span class="month-tag month2-tag">Month 2</span> Growth &mdash; Trending + Deeper Dives</div>
+  <p class="month-desc">Mix timely topics (AI, space, health) with deeper explainers. These ride search trends while building authority.</p>
+
+  <div class="week-block" id="w5">
+    <div class="week-title" onclick="toggle('w5')">Week 5 <span class="week-theme">Space &amp; Astrophysics</span> <span class="arrow">&#9660;</span></div>
+    <div class="week-content">
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">What Would Happen If You Fell Into a Black Hole (Step by Step)</span><span class="keywords">fall into black hole, spaghettification, black hole explained</span></div>
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">Why Can't We See the Center of the Milky Way?</span><span class="keywords">center of milky way, galactic center, Sagittarius A</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">A day on Venus is longer than its year</span><span class="keywords">Venus day length, Venus facts</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">What does space actually smell like?</span><span class="keywords">what does space smell like, space smell</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">The Sun is actually white, not yellow</span><span class="keywords">sun color, is the sun yellow, sun white</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">How long would it take to drive to the Moon?</span><span class="keywords">drive to the moon, moon distance</span></div>
+    </div>
+  </div>
+
+  <div class="week-block" id="w6">
+    <div class="week-title" onclick="toggle('w6')">Week 6 <span class="week-theme">AI &amp; Technology</span> <span class="arrow">&#9660;</span></div>
+    <div class="week-content">
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">How Does AI Actually &ldquo;Learn&rdquo;? (Neural Networks Explained Simply)</span><span class="keywords">how does AI work, neural networks explained, machine learning basics</span></div>
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">Why Your Phone Knows Where You Are (GPS Is More Complex Than You Think)</span><span class="keywords">how does GPS work, GPS explained, satellite navigation</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">AI doesn&rsquo;t actually &ldquo;think&rdquo; &mdash; here&rsquo;s what it does instead</span><span class="keywords">does AI think, how AI works</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Why Wi-Fi gets worse when more people connect</span><span class="keywords">why is Wi-Fi slow, Wi-Fi congestion</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">How touchscreens know the difference between your finger and your palm</span><span class="keywords">how touchscreens work, capacitive touch</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Your phone battery degrades on purpose. Here&rsquo;s why.</span><span class="keywords">battery degradation, lithium ion battery life</span></div>
+    </div>
+  </div>
+
+  <div class="week-block" id="w7">
+    <div class="week-title" onclick="toggle('w7')">Week 7 <span class="week-theme">Materials &amp; Chemistry</span> <span class="arrow">&#9660;</span></div>
+    <div class="week-content">
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">Why Is Glass Transparent? (It Really Shouldn&rsquo;t Be)</span><span class="keywords">why is glass transparent, glass science, amorphous solids</span></div>
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">How Soap Actually Kills Germs (The Molecular Battle)</span><span class="keywords">how does soap work, soap vs germs, surfactants</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Diamond and pencil lead are made of the same atom</span><span class="keywords">diamond vs graphite, carbon allotropes</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Why does helium make your voice high?</span><span class="keywords">helium voice, helium sound speed</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">The heaviest liquid you can hold in your hand</span><span class="keywords">mercury liquid metal, densest liquid</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Why does metal feel colder than wood at the same temperature?</span><span class="keywords">thermal conductivity, why does metal feel cold</span></div>
+    </div>
+  </div>
+
+  <div class="week-block" id="w8">
+    <div class="week-title" onclick="toggle('w8')">Week 8 <span class="week-theme">Health &amp; The Human Body</span> <span class="arrow">&#9660;</span></div>
+    <div class="week-content">
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">What 10 Years of Sleep Research Actually Says (Not What You Think)</span><span class="keywords">sleep research, how much sleep do you need, sleep science 2026</span></div>
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">Your Gut Has a Second Brain (And It Controls More Than You Know)</span><span class="keywords">gut brain connection, enteric nervous system, gut health science</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Your stomach acid can dissolve a razor blade</span><span class="keywords">stomach acid strength, hydrochloric acid stomach</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Why do paper cuts hurt so much?</span><span class="keywords">paper cuts pain, why do paper cuts hurt</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Your bones are stronger than steel (pound for pound)</span><span class="keywords">bone strength, bones vs steel</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Why does holding your breath get harder &mdash; it&rsquo;s not what you think</span><span class="keywords">holding breath science, CO2 reflex</span></div>
+    </div>
+  </div>
+
+  <div class="week-block" id="w9">
+    <div class="week-title" onclick="toggle('w9')">Week 9 <span class="week-theme">Earth &amp; Climate Science</span> <span class="arrow">&#9660;</span></div>
+    <div class="week-content">
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">What Would Actually Happen If the Gulf Stream Stopped</span><span class="keywords">gulf stream collapse, AMOC shutdown, climate tipping point</span></div>
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">Why Earthquakes Are Impossible to Predict (And May Always Be)</span><span class="keywords">earthquake prediction, why can't we predict earthquakes, seismology</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Lightning is 5x hotter than the surface of the Sun</span><span class="keywords">lightning temperature, lightning facts</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">The ocean floor has more mountains than land does</span><span class="keywords">ocean floor mountains, mid-ocean ridges</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">What would happen if all ice on Earth melted?</span><span class="keywords">all ice melted, sea level rise scenario</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Rain doesn&rsquo;t fall in the shape you think it does</span><span class="keywords">raindrop shape, raindrop science</span></div>
+    </div>
+  </div>
+
+  <!-- MONTH 3 -->
+  <div class="month-header"><span class="month-tag month3-tag">Month 3</span> Authority &mdash; Series &amp; Myth-Busting</div>
+  <p class="month-desc">Multi-part series, myth debunking, and "What If" scenarios that build binge-watching and establish BrainDrip as a destination channel.</p>
+
+  <div class="week-block" id="w10">
+    <div class="week-title" onclick="toggle('w10')">Week 10 <span class="week-theme">Myth Busters</span> <span class="arrow">&#9660;</span></div>
+    <div class="week-content">
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">7 &ldquo;Science Facts&rdquo; You Learned in School That Are Wrong</span><span class="keywords">wrong science facts, science myths, school science wrong</span></div>
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">Does Cracking Your Knuckles Cause Arthritis? (60 Years of Data)</span><span class="keywords">cracking knuckles arthritis, knuckle cracking study</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">We DON&rsquo;T only use 10% of our brain</span><span class="keywords">10 percent brain myth, brain usage myth</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Goldfish actually have a 3-month memory</span><span class="keywords">goldfish memory, goldfish memory myth</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">The Great Wall of China is NOT visible from space</span><span class="keywords">great wall from space, space myths</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Sugar doesn&rsquo;t actually make kids hyper (the study proves it)</span><span class="keywords">sugar hyperactivity myth, sugar kids study</span></div>
+    </div>
+  </div>
+
+  <div class="week-block" id="w11">
+    <div class="week-title" onclick="toggle('w11')">Week 11 <span class="week-theme">&ldquo;What If&rdquo; Scenarios</span> <span class="arrow">&#9660;</span></div>
+    <div class="week-content">
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">What If the Moon Disappeared Tonight? (Hour by Hour)</span><span class="keywords">what if moon disappeared, no moon, moon effects on earth</span></div>
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">What If Humans Could Photosynthesize? (The Math Is Wild)</span><span class="keywords">human photosynthesis, what if humans were plants, photosynthesis energy</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">What if gravity doubled for 1 second?</span><span class="keywords">double gravity, what if gravity increased</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">What if everyone on Earth jumped at the same time?</span><span class="keywords">everyone jumps at once, would earth move</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">What if oxygen disappeared for 5 seconds?</span><span class="keywords">no oxygen 5 seconds, what if oxygen vanished</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">What if the Sun was the size of a basketball?</span><span class="keywords">sun scale model, solar system scale</span></div>
+    </div>
+  </div>
+
+  <div class="week-block" id="w12">
+    <div class="week-title" onclick="toggle('w12')">Week 12 <span class="week-theme">Science Stories</span> <span class="arrow">&#9660;</span></div>
+    <div class="week-content">
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">The Scientist Who Drank Cholera to Prove a Point</span><span class="keywords">scientist drank cholera, Barry Marshall, self experiment science</span></div>
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">The Accidental Discovery That Changed Medicine Forever (Penicillin)</span><span class="keywords">penicillin discovery, Alexander Fleming, accidental inventions</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">A scientist set himself on fire to test his flame-retardant suit</span><span class="keywords">scientist self experiment, fire suit test</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">The woman who discovered radioactivity died from it</span><span class="keywords">Marie Curie death, radioactivity discovery</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">NASA accidentally sold a bag of Moon dust on eBay</span><span class="keywords">NASA moon dust eBay, moon rock auction</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">The man who survived both atomic bombs</span><span class="keywords">Tsutomu Yamaguchi, survived Hiroshima Nagasaki</span></div>
+    </div>
+  </div>
+
+  <div class="week-block" id="w13">
+    <div class="week-title" onclick="toggle('w13')">Week 13 <span class="week-theme">Unsolved &amp; Open Questions</span> <span class="arrow">&#9660;</span></div>
+    <div class="week-content">
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">The 5 Biggest Unsolved Mysteries in Science (2027 Edition)</span><span class="keywords">unsolved science mysteries, biggest questions in science, dark matter dark energy</span></div>
+      <div class="content-row"><span class="type-badge type-long">Long</span><span class="video-title">Why Does Anything Exist? (The Most Fundamental Question in Physics)</span><span class="keywords">why does anything exist, something from nothing, philosophy of physics</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">We still don&rsquo;t know why we yawn</span><span class="keywords">why do we yawn, yawning science mystery</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">Scientists can&rsquo;t explain why ice is slippery &mdash; seriously</span><span class="keywords">ice slippery mystery, ice friction unsolved</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">We don&rsquo;t actually know how anesthesia works</span><span class="keywords">how does anesthesia work, anesthesia mystery</span></div>
+      <div class="content-row"><span class="type-badge type-short">Short</span><span class="video-title">The universe might be a hologram. No, really.</span><span class="keywords">holographic principle, is the universe a hologram</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggle(id) {
+  document.getElementById(id).classList.toggle('collapsed');
+}
+
+document.getElementById('toggleAll').addEventListener('click', function() {
+  const blocks = document.querySelectorAll('.week-block');
+  const allExpanded = [...blocks].every(b => !b.classList.contains('collapsed'));
+  blocks.forEach(b => {
+    if (allExpanded) b.classList.add('collapsed');
+    else b.classList.remove('collapsed');
+  });
+  this.textContent = allExpanded ? 'Expand all weeks' : 'Collapse all weeks';
+});
+</script>
+</body>
+</html>
